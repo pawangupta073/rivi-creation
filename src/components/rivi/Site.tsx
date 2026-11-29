@@ -362,7 +362,40 @@ export function Contact({ standalone = false }: { standalone?: boolean }) {
               <Button
                 variant="contact"
                 key={item.name}
+// <<<<<<< HEAD
               
+// onClick={() => {
+// =======
+//                 onClick={() => {
+// >>>>>>> 734b15cb11bb4bb0b7c97f94cfb96e75e030d2f3
+//   if (item.name === "WhatsApp") {
+//     window.open(
+//       `https://wa.me/919007343340?text=${encodeURIComponent(
+//         "Hello RIVI CREATION! I want to enquire about your gifts."
+//       )}`,
+//       "_blank",
+//       "noopener,noreferrer"
+//     );
+//   } else if (item.name === "Email") {
+//     window.location.href = "mailto:rivicreation1701@gmail.com";
+// <<<<<<< HEAD
+//   } else if (item.name === "Instagram") {
+//     window.open(
+//       "https://www.instagram.com/rivi.creation/",
+//       "_blank",
+//       "noopener,noreferrer"
+//     );
+//   } else if (item.name === "Phone") {
+//     window.location.href = "tel:6289370097";
+//   }
+// }} 
+// =======
+//   } else {
+//     setNotice(`${item.name} details are coming soon.`);
+//   }
+// }}
+
+
 onClick={() => {
   if (item.name === "WhatsApp") {
     window.open(
@@ -383,7 +416,10 @@ onClick={() => {
   } else if (item.name === "Phone") {
     window.location.href = "tel:6289370097";
   }
-}} 
+}}
+
+
+// >>>>>>> 734b15cb11bb4bb0b7c97f94cfb96e75e030d2f3
                 /*onClick={() => {
   if (item.name === "WhatsApp") {
     window.open(

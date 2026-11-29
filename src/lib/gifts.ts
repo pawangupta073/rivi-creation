@@ -3,7 +3,6 @@ import rose from "@/assets/silk.jpeg";
 import chocolate from "@/assets/mixed_chocolate.jpeg";
 import hamper from "@/assets/budwise-2.jpeg";
 import custom from "@/assets/kinderjoy.jpeg";
-
 export const products = [
   {
     id: "rose",
