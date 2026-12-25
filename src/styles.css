@@ -1231,3 +1231,101 @@ form textarea {
     transition: none !important;
   }
 }
+
+.explore-boutiques {
+  padding: 90px 0;
+  background: #fffaf6;
+}
+
+.explore-boutiques .section-heading {
+  margin-bottom: 42px;
+  text-align: center;
+}
+
+.explore-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.explore-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  text-decoration: none;
+  color: #302324;
+  background: #fff;
+  border: 1px solid #eadbd5;
+  border-radius: 12px;
+  transition: 0.3s ease;
+}
+
+.explore-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 30px rgba(92, 49, 55, 0.12);
+}
+
+.explore-image {
+  height: 230px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #9b7880;
+  font-size: 12px;
+  letter-spacing: 1px;
+  background: #f3e6df;
+}
+
+.explore-bears { background: #f1dfd8; }
+.explore-flowers { background: #f5e5e5; }
+.explore-custom { background: #eee4da; }
+.explore-money { background: #eee9d8; }
+
+.explore-card-content {
+  padding: 22px 20px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.explore-card-content h3 {
+  font-family: Georgia, serif;
+  font-size: 21px;
+  font-weight: 400;
+  margin: 0 0 12px;
+}
+
+.explore-card-content p {
+  color: #827779;
+  font-size: 13px;
+  line-height: 1.8;
+  margin: 0 0 20px;
+  flex: 1;
+}
+
+.explore-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #bb647a;
+  font-size: 13px;
+  font-weight: 600;
+  border-top: 1px solid #eee1dc;
+  padding-top: 15px;
+}
+
+@media (max-width: 900px) {
+  .explore-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 550px) {
+  .explore-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .explore-image {
+    height: 200px;
+  }
+}

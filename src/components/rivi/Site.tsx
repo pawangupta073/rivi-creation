@@ -17,9 +17,10 @@ import {
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { products, money, enquirySchema, saveLocalRecord, type Product } from "@/lib/gifts";
+// import { products, money, enquirySchema, saveLocalRecord, type Product } from "@/lib/gifts";
+import { products, money, enquirySchema, type Product } from "@/lib/gifts";
 import { OrderModal } from "./OrderModal";
-
+import { supabase } from "@/lib/supabase";
 export function Brand({ footer = false }: { footer?: boolean }) {
   return (
     <Link
@@ -27,10 +28,11 @@ export function Brand({ footer = false }: { footer?: boolean }) {
       className={`brand ${footer ? "brand-footer" : ""}`}
       aria-label="RIVI CREATION home"
     >
-      <span className="brand-seal">
-        <Flower2 strokeWidth={1} />
-        <span>RIVI</span>
-      </span>
+      <img
+        src="/rivi-logo.png"
+        alt="RIVI CREATION"
+        style={{ width: "55px", height: "55px", objectFit: "contain" }}
+      />
       <span className="brand-name">
         RIVI CREATION<span>GIFTS FROM THE HEART</span>
       </span>
@@ -238,6 +240,80 @@ export function ProductGrid({
     </section>
   );
 }
+export function ExploreBoutiques() {
+  const boutiques = [
+    {
+      title: "Bear Bouquet",
+      description: "Adorable teddy bears and beautiful cuddly gifts.",
+      theme: "bears",
+    },
+    {
+      title: "Real Flowers Bouquet",
+      description: "Fresh flowers and beautifully arranged bouquets.",
+      theme: "flowers",
+    },
+    {
+      title: "Customized Bouquet",
+      description: "Personalized gifts made specially for your loved ones.",
+      theme: "custom",
+    },
+    {
+      title: "Money Bouquet",
+      description: "Creative money bouquets for every special occasion.",
+      theme: "money",
+    },
+  ];
+
+  return (
+    <section className="explore-boutiques">
+      <div className="container">
+        <div className="section-heading">
+          <span className="eyebrow">DISCOVER SOMETHING BEAUTIFUL</span>
+          <h2>
+            Explore Our <em>Bouquet</em>
+          </h2>
+          <p>
+            Discover our exclusive collections, thoughtfully
+            created to make every celebration special.
+          </p>
+        </div>
+
+        <div className="explore-grid">
+          {boutiques.map((boutique) => (
+            <a
+              key={boutique.theme}
+              href={
+                boutique.theme === "bears"
+                  ? "/collections/bear-bouquet"
+                  : boutique.theme === "custom"
+                  ? "/pdfs/One.pdf"
+                  : boutique.theme === "flowers"
+                  ? "/pdfs/flower.pdf"
+                  : boutique.theme === "money"
+                  ? "/pdfs/moneybouquet.pdf"
+                  : "/products"
+              }
+              className="explore-card"
+            >
+              <div className={`explore-image explore-${boutique.theme}`}>
+                <span>IMAGE PLACEHOLDER</span>
+              </div>
+
+              <div className="explore-card-content">
+                <h3>{boutique.title}</h3>
+                <p>{boutique.description}</p>
+
+                <span className="explore-link">
+                  Explore Collection <ArrowRight size={16} />
+                </span>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
 export function FeatureCard({
   icon,
   title,
@@ -314,25 +390,50 @@ export function Contact({ standalone = false }: { standalone?: boolean }) {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [saved, setSaved] = useState(false);
   const [notice, setNotice] = useState("");
-  function submit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const form = event.currentTarget;
-    const result = enquirySchema.safeParse(Object.fromEntries(new FormData(form)));
-    if (!result.success) {
-      setErrors(Object.fromEntries(result.error.issues.map((i) => [String(i.path[0]), i.message])));
-      return;
-    }
-    try {
-      saveLocalRecord("rivi-enquiries", result.data);
-      setSaved(true);
-      setErrors({});
-      form.reset();
-    } catch {
-      setErrors({
-        form: "Your enquiry could not be saved. Please allow browser storage and try again.",
-      });
-    }
+ 
+
+async function submit(event: FormEvent<HTMLFormElement>) {
+  event.preventDefault();
+
+  const form = event.currentTarget;
+  const result = enquirySchema.safeParse(
+    Object.fromEntries(new FormData(form))
+  );
+
+  if (!result.success) {
+    setErrors(
+      Object.fromEntries(
+        result.error.issues.map((i) => [
+          String(i.path[0]),
+          i.message,
+        ])
+      )
+    );
+    return;
   }
+
+  setErrors({});
+  setNotice("");
+
+  const { error } = await supabase.from("enquiries").insert({
+    customer_name: result.data.name,
+    phone: result.data.phone,
+    email: result.data.email,
+    message: result.data.message,
+  });
+
+  if (error) {
+    console.error("Enquiry submission error:", error);
+    setErrors({
+      form: "Your enquiry could not be submitted. Please try again.",
+    });
+    return;
+  }
+
+  setSaved(true);
+  form.reset();
+}
+
   return (
     <section className={`contact-section section-reveal ${standalone ? "standalone" : ""}`}>
       <div className="container contact-grid">
@@ -362,40 +463,6 @@ export function Contact({ standalone = false }: { standalone?: boolean }) {
               <Button
                 variant="contact"
                 key={item.name}
-// <<<<<<< HEAD
-              
-// onClick={() => {
-// =======
-//                 onClick={() => {
-// >>>>>>> 734b15cb11bb4bb0b7c97f94cfb96e75e030d2f3
-//   if (item.name === "WhatsApp") {
-//     window.open(
-//       `https://wa.me/919007343340?text=${encodeURIComponent(
-//         "Hello RIVI CREATION! I want to enquire about your gifts."
-//       )}`,
-//       "_blank",
-//       "noopener,noreferrer"
-//     );
-//   } else if (item.name === "Email") {
-//     window.location.href = "mailto:rivicreation1701@gmail.com";
-// <<<<<<< HEAD
-//   } else if (item.name === "Instagram") {
-//     window.open(
-//       "https://www.instagram.com/rivi.creation/",
-//       "_blank",
-//       "noopener,noreferrer"
-//     );
-//   } else if (item.name === "Phone") {
-//     window.location.href = "tel:6289370097";
-//   }
-// }} 
-// =======
-//   } else {
-//     setNotice(`${item.name} details are coming soon.`);
-//   }
-// }}
-
-
 onClick={() => {
   if (item.name === "WhatsApp") {
     window.open(
@@ -417,22 +484,6 @@ onClick={() => {
     window.location.href = "tel:6289370097";
   }
 }}
-
-
-// >>>>>>> 734b15cb11bb4bb0b7c97f94cfb96e75e030d2f3
-                /*onClick={() => {
-  if (item.name === "WhatsApp") {
-    window.open(
-      `https://wa.me/919007343340?text=${encodeURIComponent(
-        "Hello RIVI CREATION! I want to enquire about your gifts."
-      )}`,
-      "_blank",
-      "noopener,noreferrer"
-    );
-  } else {
-    setNotice(`${item.name} details are coming soon.`);
-  }
-}}*/
               >
                 {item.icon}
                 <span>
@@ -458,7 +509,7 @@ onClick={() => {
           {saved && (
             <div className="enquiry-success" role="status">
               <Check size={18} />
-              <span>Enquiry saved on this device. It has not been sent to RIVI CREATION.</span>
+              <span>Your enquiry has been successfully sent to RIVI CREATION. Thank you!</span>
             </div>
           )}
           <form onSubmit={submit} noValidate>
@@ -510,7 +561,7 @@ onClick={() => {
               Send Enquiry <ArrowRight />
             </Button>
             <p className="local-note">
-              Enquiries are saved locally until contact details are added.
+               Your enquiry will be sent directly to RIVI CREATION.
             </p>
           </form>
         </div>
@@ -569,10 +620,11 @@ export function SitePage({ page }: { page: "home" | "products" | "about" | "cont
       <main>
         {page === "home" ? (
           <>
-            <Hero onOrder={() => setProduct(products[0])} />
-            <ProductGrid onOrder={setProduct} />
-            <About />
-            <Contact />
+    <Hero onOrder={() => setProduct(products[0])} />
+    <ProductGrid onOrder={setProduct} />
+    <ExploreBoutiques />
+    <About />
+    <Contact />
           </>
         ) : page === "products" ? (
           <ProductGrid onOrder={setProduct} standalone />
