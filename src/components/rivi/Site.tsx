@@ -578,6 +578,9 @@ export function Footer() {
           Thoughtfully made. Beautifully given. <Heart size={13} />
         </span>
         <div className="footer-socials">
+          <span className="footer-love">
+  Made with <Heart size={13} fill="#e11d48" color="#e11d48" /> by Pawan
+</span>
           <Button variant="ghost" size="icon" asChild>
             <Link to="/contact" aria-label="Instagram contact">
               <Instagram size={17} />
