@@ -243,8 +243,8 @@ export function ProductGrid({
 export function ExploreBoutiques() {
   const boutiques = [
     {
-      title: "Bear Bouquet",
-      description: "Adorable teddy bears and beautiful cuddly gifts.",
+      title: "Beer Bouquet",
+     description: "Stylish beer can bouquets for your special celebrations.",
       theme: "bears",
     },
     {
@@ -283,16 +283,16 @@ export function ExploreBoutiques() {
             <a
               key={boutique.theme}
               href={
-                boutique.theme === "bears"
-                  ? "/collections/bear-bouquet"
-                  : boutique.theme === "custom"
-                  ? "/pdfs/One.pdf"
-                  : boutique.theme === "flowers"
-                  ? "/pdfs/flower.pdf"
-                  : boutique.theme === "money"
-                  ? "/pdfs/moneybouquet.pdf"
-                  : "/products"
-              }
+  boutique.theme === "bears"
+    ? "/collections/bear-bouquet"
+    : boutique.theme === "custom"
+    ? "/collections/customized-bouquet"
+    : boutique.theme === "flowers"
+    ? "/collections/real-flowers"
+   : boutique.theme === "money"
+  ? "/collections/money-bouquet"
+  : "/products"
+}
               className="explore-card"
             >
               <div className={`explore-image explore-${boutique.theme}`}>
